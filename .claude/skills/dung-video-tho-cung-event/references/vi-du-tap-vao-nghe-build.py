@@ -4,22 +4,23 @@ NAVY='#262A40'; RED='#DE5434'; YEL='#F2B33D'; PINK='#f7c9d4'; PINKD='#f29bb0'; C
 FPS=30
 # ---------------- mascot ----------------
 def mascot(cx,cy,w,expr='happy',extra=''):
-    h=w*520/600
-    eyes={'happy':f'<path d="M215 298 q25 -30 50 0 M335 298 q25 -30 50 0" fill="none" stroke="{NAVY}" stroke-width="12" stroke-linecap="round"/>',
-     'worry':f'<circle cx="240" cy="298" r="24" fill="#fff" stroke="{NAVY}" stroke-width="10"/><circle cx="240" cy="298" r="9" fill="{NAVY}"/><circle cx="360" cy="298" r="24" fill="#fff" stroke="{NAVY}" stroke-width="10"/><circle cx="360" cy="298" r="9" fill="{NAVY}"/><path d="M205 250 l56 -14 M395 250 l-56 -14" stroke="{NAVY}" stroke-width="11" stroke-linecap="round"/>',
-     'think':f'<circle cx="240" cy="298" r="22" fill="#fff" stroke="{NAVY}" stroke-width="10"/><circle cx="250" cy="288" r="9" fill="{NAVY}"/><circle cx="360" cy="298" r="22" fill="#fff" stroke="{NAVY}" stroke-width="10"/><circle cx="370" cy="288" r="9" fill="{NAVY}"/><path d="M210 258 l50 -4 M340 250 l50 8" stroke="{NAVY}" stroke-width="10" stroke-linecap="round"/>',
-     'wow':f'<circle cx="240" cy="296" r="26" fill="#fff" stroke="{NAVY}" stroke-width="10"/><circle cx="240" cy="296" r="11" fill="{NAVY}"/><circle cx="360" cy="296" r="26" fill="#fff" stroke="{NAVY}" stroke-width="10"/><circle cx="360" cy="296" r="11" fill="{NAVY}"/>'}[expr]
-    mouth={'happy':f'<path d="M268 340 Q300 400 332 340Z" fill="{NAVY}" stroke="{NAVY}" stroke-width="8" stroke-linejoin="round"/>',
-     'worry':f'<ellipse cx="300" cy="372" rx="20" ry="26" fill="{NAVY}"/>',
-     'think':f'<path d="M272 368 q14 -14 28 0 t28 0" fill="none" stroke="{NAVY}" stroke-width="10" stroke-linecap="round"/>',
-     'wow':f'<ellipse cx="300" cy="370" rx="24" ry="30" fill="{NAVY}"/>'}[expr]
-    drop=f'<path d="M455 215 q-26 44 0 58 q26 -14 0 -58z" fill="#9fd3f5" stroke="{NAVY}" stroke-width="8"/>' if expr=='worry' else ''
-    body=f'''<path d="M70 310 C56 60 544 60 530 310" fill="none" stroke="{NAVY}" stroke-width="26" stroke-linecap="round"/>
-<path d="M130 410 C56 410 40 310 108 290 C92 196 196 150 272 200 C322 118 452 138 470 230 C556 228 572 346 500 376 C492 446 420 458 372 428 C322 478 222 478 192 428 C170 432 146 424 130 410Z" fill="{PINK}" stroke="{NAVY}" stroke-width="14" stroke-linejoin="round"/>
-<rect x="30" y="248" width="76" height="130" rx="34" fill="{CUP}" stroke="{NAVY}" stroke-width="14"/><rect x="494" y="248" width="76" height="130" rx="34" fill="{CUP}" stroke="{NAVY}" stroke-width="14"/>
-<path d="M70 372 C70 450 140 478 230 468" fill="none" stroke="{NAVY}" stroke-width="12" stroke-linecap="round"/><circle cx="240" cy="468" r="24" fill="{NAVY}"/>
-<ellipse cx="178" cy="338" rx="34" ry="20" fill="{PINKD}" opacity=".9"/><ellipse cx="422" cy="338" rx="34" ry="20" fill="{PINKD}" opacity=".9"/>{eyes}{mouth}{drop}{extra}'''
-    return f'<g transform="translate({cx-w/2:.1f} {cy-h/2:.1f}) scale({w/600:.4f})">{body}</g>'
+    # Vẽ theo khung Tập 0 của Uyên (hộp 745x600): vành tai nghe tách rời, mặt nhỏ ở thấp, nét đậm đều
+    h=w*600/745
+    eyes={'happy':f'<path d="M262 366 q28 -26 56 0 M427 366 q28 -26 56 0" fill="none" stroke="{NAVY}" stroke-width="10" stroke-linecap="round"/>',
+     'worry':f'<circle cx="290" cy="362" r="24" fill="#fff" stroke="{NAVY}" stroke-width="10"/><circle cx="290" cy="362" r="9" fill="{NAVY}"/><circle cx="455" cy="362" r="24" fill="#fff" stroke="{NAVY}" stroke-width="10"/><circle cx="455" cy="362" r="9" fill="{NAVY}"/><path d="M252 318 l62 -16 M493 318 l-62 -16" stroke="{NAVY}" stroke-width="11" stroke-linecap="round"/>',
+     'think':f'<circle cx="290" cy="362" r="22" fill="#fff" stroke="{NAVY}" stroke-width="10"/><circle cx="300" cy="352" r="9" fill="{NAVY}"/><circle cx="455" cy="362" r="22" fill="#fff" stroke="{NAVY}" stroke-width="10"/><circle cx="465" cy="352" r="9" fill="{NAVY}"/><path d="M258 322 l56 -4 M430 316 l56 8" stroke="{NAVY}" stroke-width="10" stroke-linecap="round"/>',
+     'wow':f'<circle cx="290" cy="360" r="27" fill="#fff" stroke="{NAVY}" stroke-width="10"/><circle cx="290" cy="360" r="11" fill="{NAVY}"/><circle cx="455" cy="360" r="27" fill="#fff" stroke="{NAVY}" stroke-width="10"/><circle cx="455" cy="360" r="11" fill="{NAVY}"/>'}[expr]
+    mouth={'happy':f'<path d="M327 425 H417 A45 45 0 0 1 327 425Z" fill="{NAVY}" stroke="{NAVY}" stroke-width="6" stroke-linejoin="round"/>',
+     'worry':f'<ellipse cx="372" cy="450" rx="22" ry="28" fill="{NAVY}"/>',
+     'think':f'<path d="M335 450 q18 -16 37 0 t37 0" fill="none" stroke="{NAVY}" stroke-width="10" stroke-linecap="round"/>',
+     'wow':f'<ellipse cx="372" cy="448" rx="26" ry="32" fill="{NAVY}"/>'}[expr]
+    drop=f'<path d="M560 205 q-28 46 0 62 q28 -16 0 -62z" fill="#9fd3f5" stroke="{NAVY}" stroke-width="8"/>' if expr=='worry' else ''
+    body=f'''<path d="M52 215 C70 -45 675 -45 693 215" fill="none" stroke="{NAVY}" stroke-width="26" stroke-linecap="round"/>
+<path d="M92 425 C18 330 88 222 160 212 C150 128 252 88 332 132 C362 62 505 72 532 152 C642 132 702 252 652 332 C702 402 672 502 602 532 C562 582 442 588 402 556 C332 592 202 582 160 536 C122 520 102 480 92 425Z" fill="{PINK}" stroke="{NAVY}" stroke-width="16" stroke-linejoin="round"/>
+<rect x="8" y="285" width="82" height="128" rx="36" fill="{CUP}" stroke="{NAVY}" stroke-width="15"/><rect x="655" y="285" width="82" height="128" rx="36" fill="{CUP}" stroke="{NAVY}" stroke-width="15"/>
+<path d="M50 410 C52 488 110 532 200 532" fill="none" stroke="{NAVY}" stroke-width="13" stroke-linecap="round"/><circle cx="205" cy="534" r="27" fill="{NAVY}"/>
+<ellipse cx="215" cy="428" rx="38" ry="17" fill="{PINKD}"/><ellipse cx="528" cy="428" rx="38" ry="17" fill="{PINKD}"/>{eyes}{mouth}{drop}{extra}'''
+    return f'<g transform="translate({cx-w/2:.1f} {cy-h/2:.1f}) scale({w/745:.4f})">{body}</g>'
 # ---------------- props ----------------
 S=f'stroke="{NAVY}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"'
 def T(x,y,t,sz,c=NAVY,w=900,a='middle',extra=''): return f'<text x="{x}" y="{y}" font-family="PhuDe" font-weight="{w}" font-size="{sz}" fill="{c}" text-anchor="{a}" {extra}>{t}</text>'
@@ -50,12 +51,12 @@ SENT=[
 "Mình là Mây, và mình thở cùng Event!"]
 M=lambda w=640,expr='happy',cy=1040,ex='':mascot(540,cy,w,expr,ex)
 BEATS=[ # (sentence idx, text, title, art, keywords)
-(0,"Không biết có bạn nào giống Mây không,","HỌC EVENT,|NHƯNG LẠI ĐI LÀM|TRUYỀN THÔNG NỘI BỘ",lambda:M(600,'think')+q(860,820,1,10),['giống','Mây']),
-(0,"học một ngành mình rất yêu thích","NGÀNH MÌNH|YÊU THÍCH",lambda:M(600,'happy')+heart(860,820,1.1)+heart(230,880,.8,'#f6a1b6'),['yêu','thích']),
-(0,"nhưng đến khi ra trường lại loay hoay không biết nên bắt đầu từ đâu?","RA TRƯỜNG:|LOAY HOAY",lambda:M(600,'worry')+q(880,800,1,12)+q(190,840,.8,-10),['loay','hoay']),
+(0,"Không biết có bạn nào giống Mây không,","HỌC EVENT,|NHƯNG LẠI ĐI LÀM|TRUYỀN THÔNG NỘI BỘ",lambda:M(780,'think')+q(860,820,1,10),['giống','Mây']),
+(0,"học một ngành mình rất yêu thích","NGÀNH MÌNH|YÊU THÍCH",lambda:M(780,'happy')+heart(860,820,1.1)+heart(230,880,.8,'#f6a1b6'),['yêu','thích']),
+(0,"nhưng đến khi ra trường lại loay hoay không biết nên bắt đầu từ đâu?","RA TRƯỜNG:|LOAY HOAY",lambda:M(780,'worry')+q(880,800,1,12)+q(190,840,.8,-10),['loay','hoay']),
 (1,"Mây học tổ chức sự kiện","HỌC TỔ CHỨC|SỰ KIỆN",lambda:M(480,'happy',1110)+stage(300,640,.8),['tổ','chức','sự','kiện']),
-(1,"và rất thích cảm giác được tạo ra những chương trình, mang đến những trải nghiệm cho mọi người.","TẠO TRẢI NGHIỆM|CHO MỌI NGƯỜI",lambda:M(600,'happy')+star(200,800,40)+star(880,780,34,'#f9a8bd')+star(900,1280,28)+star(170,1290,30,'#f9a8bd'),['trải','nghiệm']),
-(2,"Mây biết mình thích Event,","MÊ EVENT",lambda:M(620,'happy')+heart(860,820,1.2)+star(210,820,34),['thích','Event,']),
+(1,"và rất thích cảm giác được tạo ra những chương trình, mang đến những trải nghiệm cho mọi người.","TẠO TRẢI NGHIỆM|CHO MỌI NGƯỜI",lambda:M(780,'happy')+star(200,800,40)+star(880,780,34,'#f9a8bd')+star(900,1280,28)+star(170,1290,30,'#f9a8bd'),['trải','nghiệm']),
+(2,"Mây biết mình thích Event,","MÊ EVENT",lambda:M(780,'happy')+heart(860,820,1.2)+star(210,820,34),['thích','Event,']),
 (2,"nhưng hành trình tìm hướng đi phù hợp","ĐI TÌM|HƯỚNG ĐI",lambda:M(460,'think',1130)+sign(540,640).replace('translate(540 640)','translate(540 640) scale(.9)')+q(850,980,.9,10),['hướng','đi']),
 (2,"lại đưa Mây đến với một lĩnh vực khá thú vị: Truyền thông nội bộ.","TRUYỀN THÔNG|NỘI BỘ",lambda:M(520,'happy',1120)+meg(150,700,1.3)+cal(780,690,1.1),['Truyền','thông','nội','bộ.']),
 (3,"Và rồi Mây nhận ra, đây là công việc kết hợp được cả hai điều mình yêu thích:","KẾT HỢP|CẢ HAI ĐIỀU",lambda:M(520,'wow',1130)+meg(120,700,1.3)+stage(560,650,.85),['cả','hai']),
@@ -66,11 +67,11 @@ BEATS=[ # (sentence idx, text, title, art, keywords)
 (5,"Ở Agency, bạn thường chạy nhiều dự án cho nhiều khách hàng.","AGENCY: NHIỀU|DỰ ÁN, NHIỀU KHÁCH",lambda:M(420,'wow',1130)+folder(70,690,YEL,'Khách A',.9)+folder(660,690,'#c8b8f2','Khách B',.9)+folder(70,1280,'#f9cfd9','Khách C',.9)+folder(660,1280,'#9fd3f5','Khách D',.9),['nhiều','dự','án','khách','hàng.']),
 (6,"Còn với Truyền thông nội bộ, bạn đồng hành cùng một doanh nghiệp,","ĐỒNG HÀNH CÙNG|1 DOANH NGHIỆP",lambda:M(470,'happy',1150)+building(130,700,1.5)+heart(860,820,1.1),['đồng','hành','một','doanh','nghiệp,']),
 (6,"vừa tổ chức sự kiện, vừa làm nội dung, xây dựng văn hóa và kết nối nhân viên.","SỰ KIỆN · NỘI DUNG|VĂN HÓA · KẾT NỐI",lambda:M(430,'happy',1230)+stage(70,640,.5)+f'<g>{meg(420,690,.85)}</g>'+heart(800,720,.9)+star(930,860,36)+T(180,930,'Sự kiện',34)+T(520,930,'Nội dung',34)+T(830,930,'Văn hóa · Kết nối',30),['sự','kiện,','nội','dung,','văn','hóa','kết','nối']),
-(7,"Với Mây, Event vẫn luôn ở đó,","EVENT|VẪN Ở ĐÓ",lambda:M(620,'happy')+heart(870,820,1.2)+star(200,840,36),['Event','luôn']),
-(7,"chỉ là Mây đang trải nghiệm nó theo một cách khác.","MỘT CÁCH KHÁC",lambda:M(620,'happy')+star(210,820,40)+star(880,800,34,'#f9a8bd')+star(840,1290,26)+star(220,1280,30,'#f9a8bd'),['cách','khác.']),
-(8,"Bạn có muốn biết thêm về Truyền thông nội bộ không?","MUỐN BIẾT|THÊM KHÔNG?",lambda:M(600,'think')+q(860,820,1.2,10),['biết','thêm']),
-(8,"Mây sẽ kể tiếp trong những video sau nhé!","MÂY KỂ TIẾP|NHÉ!",lambda:M(620,'happy')+heart(860,820,1.1)+star(210,830,34),['kể','tiếp']),
-(9,"Mình là Mây, và mình thở cùng Event!","THỞ CÙNG|EVENT",lambda:M(640,'happy')+heart(880,800,1.4)+star(190,850,36),['thở','cùng','Event!']),
+(7,"Với Mây, Event vẫn luôn ở đó,","EVENT|VẪN Ở ĐÓ",lambda:M(780,'happy')+heart(870,820,1.2)+star(200,840,36),['Event','luôn']),
+(7,"chỉ là Mây đang trải nghiệm nó theo một cách khác.","MỘT CÁCH KHÁC",lambda:M(780,'happy')+star(210,820,40)+star(880,800,34,'#f9a8bd')+star(840,1290,26)+star(220,1280,30,'#f9a8bd'),['cách','khác.']),
+(8,"Bạn có muốn biết thêm về Truyền thông nội bộ không?","MUỐN BIẾT|THÊM KHÔNG?",lambda:M(780,'think')+q(860,820,1.2,10),['biết','thêm']),
+(8,"Mây sẽ kể tiếp trong những video sau nhé!","MÂY KỂ TIẾP|NHÉ!",lambda:M(780,'happy')+heart(860,820,1.1)+star(210,830,34),['kể','tiếp']),
+(9,"Mình là Mây, và mình thở cùng Event!","THỞ CÙNG|EVENT",lambda:M(780,'happy')+heart(880,800,1.4)+star(190,850,36),['thở','cùng','Event!']),
 ]
 # ---------------- timing ----------------
 bs=[0.45,6.58,11.49,17.8,23.64,31.55,35.56,42.72,48.34,53.3,56.7]
@@ -153,8 +154,8 @@ def frame_svg(t,bi,k):
     tt=''
     for i,l in enumerate(tl):
         y=ty+i*int(fs*1.16)
-        tt+=f'<text x="546" y="{y+8}" font-family="TieuDe" font-weight="800" font-size="{fs}" fill="{NAVY}" stroke="{NAVY}" stroke-width="16" stroke-linejoin="round" letter-spacing="3" text-anchor="middle">{esc(l)}</text>'
-        tt+=f'<text x="540" y="{y}" font-family="TieuDe" font-weight="800" font-size="{fs}" fill="{RED}" stroke="{NAVY}" stroke-width="11" stroke-linejoin="round" paint-order="stroke" letter-spacing="3" text-anchor="middle">{esc(l)}</text>'
+        tt+=f'<text x="544" y="{y+6}" font-family="TieuDe" font-weight="800" font-size="{fs}" fill="{NAVY}" stroke="{NAVY}" stroke-width="13" stroke-linejoin="round" letter-spacing="3" text-anchor="middle">{esc(l)}</text>'
+        tt+=f'<text x="540" y="{y}" font-family="TieuDe" font-weight="800" font-size="{fs}" fill="{RED}" stroke="{NAVY}" stroke-width="9" stroke-linejoin="round" paint-order="stroke" letter-spacing="3" text-anchor="middle">{esc(l)}</text>'
     g+=tt+art()
     # subtitle karaoke
     spoken=k-a+1 if k>=a else 0
@@ -166,7 +167,7 @@ def frame_svg(t,bi,k):
             bold=any(w.strip('.,?!:;').lower()==x.strip('.,?!:;').lower() for x in kw)
             col=RED if bold else (NAVY if idx<spoken else GREY)
             sp+=f'<tspan fill="{col}">{esc(w)} </tspan>'; idx+=1
-        sub+=f'<text x="540" y="{y0+li*56}" font-family="PhuDe" font-weight="800" font-size="46" text-anchor="middle" xml:space="preserve">{sp}</text>'
+        sub+=f'<text x="540" y="{y0+li*56}" font-family="PhuDe" font-weight="800" font-size="46" stroke="#dcebf8" stroke-width="7" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" xml:space="preserve">{sp}</text>'
     g+=sub
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">{g}</svg>'
 def card_svg():
