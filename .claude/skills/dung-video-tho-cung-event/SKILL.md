@@ -61,7 +61,7 @@ Phiên Claude Code thường không tải được mô hình nhận dạng giọ
 1b. Tìm **nhịp âm tiết** (băng 250–3500 Hz, làm mượt σ=2.5, đỉnh cách nhau ≥ 80 ms). Tiếng Việt mỗi chữ là một âm tiết nên mỗi đỉnh ≈ một chữ.
 2. Tính trục thời gian "chỉ phần có tiếng" (bỏ các khoảng ngắt ≥ 0,2 giây).
 3. Ghép từng khoảng ngắt với **dấu câu gần nhất** (dấu phẩy, chấm, hỏi), cách dự đoán không quá 5 chữ, theo thứ tự tăng dần.
-4. Giữa hai mốc, chia đều các chữ theo thời gian có tiếng, rồi **bám từng chữ vào đỉnh âm tiết gần nhất** bằng quy hoạch động (bỏ qua chữ hoặc đỉnh thừa). Dời sớm 0,06 giây để **phụ đề không bao giờ đi sau giọng**. Cảnh đổi ở chữ đầu của mỗi beat.
+4. Giữa hai mốc, chia đều các chữ theo thời gian có tiếng, rồi **bám từng chữ vào đỉnh âm tiết gần nhất** bằng quy hoạch động (bỏ qua chữ hoặc đỉnh thừa). Dời sớm 0,25 giây (0,06 vẫn bị giọng đi trước, Uyên đã báo) để **phụ đề không bao giờ đi sau giọng**. Cảnh đổi ở chữ đầu của mỗi beat.
 5. Nói thật với Uyên: canh theo giọng là ước lượng. Hỏi Uyên đoạn nào lệch (ví dụ "giây 30–35"), rồi sửa lại.
 Kết quả tốt nhất khi ghép được ≥ 70% khoảng ngắt với dấu câu. Chạy mẫu trong `references/vi-du-tap-vao-nghe-build.py`.
 

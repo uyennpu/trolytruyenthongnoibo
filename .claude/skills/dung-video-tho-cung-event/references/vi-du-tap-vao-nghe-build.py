@@ -166,7 +166,7 @@ def snap(seg):
 for sg in segs: snap(sg)
 for i in range(1,N):
     if tm[i]<tm[i-1]+0.05: tm[i]=tm[i-1]+0.05
-LEAD=0.06
+LEAD=0.25
 tm=[max(0,x-LEAD) for x in tm]
 _d=[min(abs(x-ONS)) for x in tm]
 print('lech trung binh so voi nhip am tiet: %.3fs'%np.mean(_d))
