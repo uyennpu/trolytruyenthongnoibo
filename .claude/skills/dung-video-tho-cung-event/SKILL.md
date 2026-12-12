@@ -44,23 +44,24 @@ Toàn bộ vẽ bằng SVG, xuất ảnh bằng Playwright, ghép bằng ffmpeg.
 - **Thẻ cuối** 1,3 giây: nền kem #F9F3E6, avatar tròn Mây, "Thở Cùng Event" (Itim), "@thocungevent" (Nunito).
 - Ảnh tham khảo kiểu: `references/tap0-mau-3-khung.png`.
 
-## 5. Bảng phông chữ đã chốt (Uyên đồng ý 12/12/2026)
+## 5. Bảng phông chữ đã chốt (Tập 0, xác định 12/12/2026)
 | Vị trí | Phông | Độ đậm | Cỡ | Màu và kiểu |
 |---|---|---|---|---|
-| Tiêu đề video | **Baloo 2** | ExtraBold 800 | 104–122 px | Chữ #DE5434, viền navy #262A40 dày 11 px, bóng lệch 6×8, giãn chữ 3 px |
+| Tiêu đề video | **Itim** | Regular 400 | 104–124 px | Chữ #DE5434, viền navy #262A40 dày 22% cỡ chữ (khoảng 27 px), bóng navy lệch phải-dưới, giãn chữ 3 px. Đã đối chiếu từng nét chữ với khung Tập 0 Uyên gửi 12/12 |
 | Phụ đề, chữ nhỏ trên hình, @thocungevent | **Nunito** | ExtraBold 800 | 46 px (phụ đề), 34–54 px (chữ trên hình) | Navy #262A40, chưa đọc #8F9BBD, từ khoá #DE5434 |
 | Thẻ logo cuối, tên văn phòng | **Itim** | Regular 400 | 96 px (thẻ cuối) | #DE5434, viền navy 3 px |
 
 Màu: cam đỏ #DE5434, navy #262A40, xám xanh #8F9BBD, vàng #F2B33D, hồng Mây #F7C9D4, xanh nền #C5DDF2, kem #F9F3E6.
-Lưu ý: Baloo 2 được chọn bằng cách đối chiếu hình dáng chữ với Tập 0, chưa có file font gốc. Nếu Uyên báo tên font gốc thì thay vào đây và vào tab "Phông chữ" của Bàn Sếp.
+Phông tiêu đề là **Itim**, xác định bằng cách ghép nét chữ R, Y, G, Ề, Ộ với khung Tập 0. Baloo 2 (bản cũ) là đoán sai, đã bỏ.
 Tất cả phông miễn phí (Google Fonts, gói npm `@fontsource`, có sẵn bộ tiếng Việt). Mẫu ảnh cuộn cũ dùng Inter, bản này thay bằng bộ trên khi Uyên đồng ý đổi.
 
 ## 6. Canh giờ phụ đề theo giọng (không có nhận dạng giọng nói)
 Phiên Claude Code thường không tải được mô hình nhận dạng giọng. Làm như sau:
 1. `ffmpeg -af silencedetect=noise=-18dB:d=0.18` để lấy các **khoảng ngắt**.
+1b. Tìm **nhịp âm tiết** (băng 250–3500 Hz, làm mượt σ=2.5, đỉnh cách nhau ≥ 80 ms). Tiếng Việt mỗi chữ là một âm tiết nên mỗi đỉnh ≈ một chữ.
 2. Tính trục thời gian "chỉ phần có tiếng" (bỏ các khoảng ngắt ≥ 0,2 giây).
 3. Ghép từng khoảng ngắt với **dấu câu gần nhất** (dấu phẩy, chấm, hỏi), cách dự đoán không quá 5 chữ, theo thứ tự tăng dần.
-4. Giữa hai mốc, **chia đều các chữ theo thời gian có tiếng**. Cảnh đổi ở chữ đầu của mỗi beat.
+4. Giữa hai mốc, chia đều các chữ theo thời gian có tiếng, rồi **bám từng chữ vào đỉnh âm tiết gần nhất** bằng quy hoạch động (bỏ qua chữ hoặc đỉnh thừa). Dời sớm 0,06 giây để **phụ đề không bao giờ đi sau giọng**. Cảnh đổi ở chữ đầu của mỗi beat.
 5. Nói thật với Uyên: canh theo giọng là ước lượng. Hỏi Uyên đoạn nào lệch (ví dụ "giây 30–35"), rồi sửa lại.
 Kết quả tốt nhất khi ghép được ≥ 70% khoảng ngắt với dấu câu. Chạy mẫu trong `references/vi-du-tap-vao-nghe-build.py`.
 
@@ -80,6 +81,7 @@ Cần Playwright + Chromium, ffmpeg, `npm`. Trong `build.py`, đổi biến `O` 
 - Tiêu đề quá dài đè lên đạo cụ: giữ 2–3 dòng, mỗi dòng dưới 18 ký tự.
 - Hook ở đầu và nội dung phần sau phải trả lời cùng một câu hỏi.
 - Video v3 bị ngắt lúc chạy ffmpeg: luôn kiểm tra độ dài file ra bằng `ffprobe` trước khi gửi.
+- **Cấm kỵ: phụ đề đi sau giọng.** Phụ đề phải trùng hoặc sớm hơn giọng, không bao giờ trễ.
 - Không đăng thay Uyên. Không đưa lên Bàn Sếp khi chưa được xác nhận.
 
 ## 9. Checklist trước khi gửi bản xem trước

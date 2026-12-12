@@ -57,7 +57,7 @@ BEATS=[ # (sentence idx, text, title, art, keywords)
 (1,"Mây học tổ chức sự kiện","HỌC TỔ CHỨC|SỰ KIỆN",lambda:M(480,'happy',1110)+stage(300,640,.8),['tổ','chức','sự','kiện']),
 (1,"và rất thích cảm giác được tạo ra những chương trình, mang đến những trải nghiệm cho mọi người.","TẠO TRẢI NGHIỆM|CHO MỌI NGƯỜI",lambda:M(780,'happy')+star(200,800,40)+star(880,780,34,'#f9a8bd')+star(900,1280,28)+star(170,1290,30,'#f9a8bd'),['trải','nghiệm']),
 (2,"Mây biết mình thích Event,","MÊ EVENT",lambda:M(780,'happy')+heart(860,820,1.2)+star(210,820,34),['thích','Event,']),
-(2,"nhưng hành trình tìm hướng đi phù hợp","ĐI TÌM|HƯỚNG ĐI",lambda:M(460,'think',1130)+sign(540,640).replace('translate(540 640)','translate(540 640) scale(.9)')+q(850,980,.9,10),['hướng','đi']),
+(2,"nhưng hành trình tìm hướng đi phù hợp","ĐI TÌM|HƯỚNG ĐI",lambda:M(460,'think',1130)+sign(540,676).replace('translate(540 676)','translate(540 676) scale(.85)')+q(850,980,.9,10),['hướng','đi']),
 (2,"lại đưa Mây đến với một lĩnh vực khá thú vị: Truyền thông nội bộ.","TRUYỀN THÔNG|NỘI BỘ",lambda:M(520,'happy',1120)+meg(150,700,1.3)+cal(780,690,1.1),['Truyền','thông','nội','bộ.']),
 (3,"Và rồi Mây nhận ra, đây là công việc kết hợp được cả hai điều mình yêu thích:","KẾT HỢP|CẢ HAI ĐIỀU",lambda:M(520,'wow',1130)+meg(120,700,1.3)+stage(560,650,.85),['cả','hai']),
 (3,"truyền thông và tổ chức sự kiện.","TRUYỀN THÔNG|+ SỰ KIỆN",lambda:M(420,'happy',1200)+meg(130,690,1.5)+T(540,800,'+',120,RED,extra=f'stroke="{NAVY}" stroke-width="8" paint-order="stroke"')+stage(590,650,.9)+heart(540,1000,.9),['truyền','thông','sự','kiện.']),
@@ -120,6 +120,56 @@ for k in range(len(bounds)):
 for (w0,w1,t0,t1) in segs:
     n=w1-w0+1
     for j in range(n): tm[w0+j]=t0+(t1-t0)*j/n
+
+import numpy as np, wave
+from scipy.signal import find_peaks, butter, sosfiltfilt
+from scipy.ndimage import gaussian_filter1d
+_w=wave.open(O+'../vid/giong.wav'); _sr=_w.getframerate(); _x=np.frombuffer(_w.readframes(_w.getnframes()),dtype=np.int16).astype(float)/32768
+_y=sosfiltfilt(butter(4,[250,3500],'band',fs=_sr,output='sos'),_x); _h=int(_sr*0.01)
+_e=np.sqrt(np.convolve(_y**2,np.ones(_h*2)/(_h*2),'same'))[::_h]; _s=gaussian_filter1d(_e,2.5); _s/=_s.max()
+_pk,_=find_peaks(_s,prominence=0.05,distance=8); ONS=_pk*0.01-0.07
+def snap(seg):
+    w0,w1,t0,t1=seg; n=w1-w0+1
+    P=[p for p in ONS if t0-0.05<=p<=t1+0.05]; m=len(P)
+    if m==0 or n==0: return
+    est=[tm[w0+i] for i in range(n)]
+    INF=1e9; dp=[[INF]*(m+1) for _ in range(n+1)]; bk=[[None]*(m+1) for _ in range(n+1)]; dp[0][0]=0
+    for i in range(n+1):
+        for j in range(m+1):
+            if dp[i][j]>=INF: continue
+            if i<n and j<m:
+                c=dp[i][j]+abs(est[i]-P[j])
+                if c<dp[i+1][j+1]: dp[i+1][j+1]=c; bk[i+1][j+1]=(i,j,'m')
+            if i<n:
+                c=dp[i][j]+0.35
+                if c<dp[i+1][j]: dp[i+1][j]=c; bk[i+1][j]=(i,j,'sw')
+            if j<m:
+                c=dp[i][j]+0.10
+                if c<dp[i][j+1]: dp[i][j+1]=c; bk[i][j+1]=(i,j,'sp')
+    i,j=n,m; asg={}
+    while (i,j)!=(0,0):
+        pi,pj,k=bk[i][j]
+        if k=='m': asg[pi]=P[pj]
+        i,j=pi,pj
+    known=sorted(asg.items())
+    out=[None]*n
+    for k,v in known: out[k]=v
+    # nội suy chữ không khớp được
+    idx=[k for k,_ in known]
+    for k in range(n):
+        if out[k] is None:
+            lo=max([q for q in idx if q<k],default=None); hi=min([q for q in idx if q>k],default=None)
+            a_=out[lo] if lo is not None else t0; b_=out[hi] if hi is not None else t1
+            la=lo if lo is not None else -1; lb=hi if hi is not None else n
+            out[k]=a_+(b_-a_)*(k-la)/(lb-la)
+    for k in range(n): tm[w0+k]=out[k]
+for sg in segs: snap(sg)
+for i in range(1,N):
+    if tm[i]<tm[i-1]+0.05: tm[i]=tm[i-1]+0.05
+LEAD=0.06
+tm=[max(0,x-LEAD) for x in tm]
+_d=[min(abs(x-ONS)) for x in tm]
+print('lech trung binh so voi nhip am tiet: %.3fs'%np.mean(_d))
 words=[(allw[i][0],allw[i][1],tm[i]) for i in range(N)]
 print('anchors',len(anch),'of',len(Pz),'pauses;',[ (allw[i][1],round(p[0],1)) for i,p in anch])
 # map beats to word index ranges
@@ -149,13 +199,13 @@ def frame_svg(t,bi,k):
     g+=mascot(540,238,66,'happy')
     g+=f'<path d="M{x0} 318H{x1}" stroke="{NAVY}" stroke-width="5" stroke-linecap="round"/><path d="M{x0} 318H{px:.1f}" stroke="{RED}" stroke-width="8" stroke-linecap="round"/><circle cx="{px:.1f}" cy="318" r="12" fill="{YEL}" stroke="{NAVY}" stroke-width="5"/>'
     # title
-    tl=title.split('|'); mx=max(len(l) for l in tl); fs=min(122,int(930/(mx*0.62)))
-    ty=470 if len(tl)<3 else 440
-    tt=''
+    tl=title.split('|'); mx=max(len(l) for l in tl); fs=min(124,int(930/(mx*0.60)))
+    ty=466 if len(tl)<3 else 436
+    sw=int(fs*0.22); tt=''
     for i,l in enumerate(tl):
-        y=ty+i*int(fs*1.16)
-        tt+=f'<text x="544" y="{y+6}" font-family="TieuDe" font-weight="800" font-size="{fs}" fill="{NAVY}" stroke="{NAVY}" stroke-width="13" stroke-linejoin="round" letter-spacing="3" text-anchor="middle">{esc(l)}</text>'
-        tt+=f'<text x="540" y="{y}" font-family="TieuDe" font-weight="800" font-size="{fs}" fill="{RED}" stroke="{NAVY}" stroke-width="9" stroke-linejoin="round" paint-order="stroke" letter-spacing="3" text-anchor="middle">{esc(l)}</text>'
+        y=ty+i*int(fs*1.12)
+        tt+=f'<text x="{540+int(fs*.045)}" y="{y+int(fs*.06)}" font-family="TieuDe" font-size="{fs}" fill="{NAVY}" stroke="{NAVY}" stroke-width="{sw}" stroke-linejoin="round" letter-spacing="3" text-anchor="middle">{esc(l)}</text>'
+        tt+=f'<text x="540" y="{y}" font-family="TieuDe" font-size="{fs}" fill="{RED}" stroke="{NAVY}" stroke-width="{sw}" stroke-linejoin="round" paint-order="stroke" letter-spacing="3" text-anchor="middle">{esc(l)}</text>'
     g+=tt+art()
     # subtitle karaoke
     spoken=k-a+1 if k>=a else 0
