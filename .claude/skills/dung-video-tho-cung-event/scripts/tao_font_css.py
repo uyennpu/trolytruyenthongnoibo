@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tạo fonts.css (nhúng base64) cho 3 phông của kênh. Dùng: python3 tao_font_css.py <thư_mục_ra>
-Cần: npm i @fontsource/baloo-2 @fontsource/nunito @fontsource/itim  (chạy trong thư mục làm việc)"""
+Cần: npm i @fontsource/nunito @fontsource/itim  (chạy trong thư mục làm việc)"""
 import os,sys,base64
 F=os.path.join(os.getcwd(),'node_modules/@fontsource/')
 R={'latin':'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
