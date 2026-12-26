@@ -1,6 +1,6 @@
 ---
 name: anh-cuon-tho-cung-event
-description: Dựng bộ ảnh cuộn (carousel) 8 slide, size 1080x1440, cho kênh Thở Cùng Event của Uyên theo series "Từ điển thuật ngữ ngành event". Dùng khi Uyên nói ảnh cuộn, carousel, từ điển sự kiện, từ điển thuật ngữ, làm phần 2, phần 3, hoặc đưa danh sách thuật ngữ event cần làm slide. Gồm quy trình duyệt kịch bản, thiết kế, code dựng và checklist kiểm tra.
+description: DẠNG ẢNH CUỘN (kênh có 2 dạng video: dung-video-tho-cung-event, dung-video-sep-giao-viec). Dựng bộ ảnh cuộn (carousel) 8 slide, size 1080x1440, cho kênh Thở Cùng Event của Uyên theo series "Từ điển thuật ngữ ngành event". Dùng khi Uyên nói ảnh cuộn, carousel, từ điển sự kiện, từ điển thuật ngữ, làm phần 2, phần 3, hoặc đưa danh sách thuật ngữ event cần làm slide. Gồm quy trình duyệt kịch bản, thiết kế, code dựng và checklist kiểm tra.
 ---
 
 # Ảnh cuộn Thở Cùng Event

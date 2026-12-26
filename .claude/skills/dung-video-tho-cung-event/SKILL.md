@@ -1,11 +1,11 @@
 ---
 name: dung-video-tho-cung-event
-description: Dựng video dọc 9:16 (dưới 1 phút) cho kênh TikTok Thở Cùng Event của Uyên, kiểu Tập 0 - nền xanh kẻ ô, thanh tiến độ, tiêu đề cam viền đậm, linh vật Mây đổi biểu cảm, phụ đề tô theo giọng, thẻ logo cuối. Dùng khi Uyên nói dựng video, làm video, dựng tập, đưa file giọng thu, hoặc "làm như mọi ngày". Gồm quy trình duyệt kịch bản, bảng phông chữ đã chốt, cách canh giờ theo giọng, quy cách xuất và checklist.
+description: DẠNG VIDEO 1 (giọng Uyên thu). Dựng video dọc 9:16 (dưới 1 phút) cho kênh TikTok Thở Cùng Event của Uyên, kiểu Tập 0 - nền xanh kẻ ô, thanh tiến độ, tiêu đề cam viền đậm, linh vật Mây đổi biểu cảm, phụ đề tô theo giọng, thẻ logo cuối. Dùng khi Uyên nói dựng video, làm video, dựng tập, đưa file giọng thu, hoặc "làm như mọi ngày". Nếu Uyên nói dạng Sếp giao việc – Mây giải quyết (giọng Hoài My, Long) thì dùng skill dung-video-sep-giao-viec. Gồm quy trình duyệt kịch bản, bảng phông chữ đã chốt, cách canh giờ theo giọng, quy cách xuất và checklist.
 ---
 
 # Dựng video Thở Cùng Event (kiểu Tập 0)
 
-Kênh: @thocungevent. Linh vật không mặt: **Mây**, đám mây hồng đeo tai nghe. Uyên là người thu giọng, Mây chỉ là hình.
+Kênh: @thocungevent. Kênh có 2 dạng video và 1 dạng ảnh cuộn: video giọng Uyên (skill này), video hội thoại `dung-video-sep-giao-viec`, ảnh cuộn `anh-cuon-tho-cung-event`. Linh vật không mặt: **Mây**, đám mây hồng đeo tai nghe. Uyên là người thu giọng, Mây chỉ là hình.
 Khi Uyên nói "dựng video" hoặc "làm như mọi ngày" thì làm theo skill này, không hỏi lại những điều đã ghi ở đây. Chỉ hỏi những gì còn thiếu (xem mục Đầu vào).
 
 ## 1. Đầu vào cần có
