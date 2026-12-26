@@ -58,3 +58,4 @@ Uyên xoay nhiều mini-series ảnh cuộn. **Series mới vẫn dựng đúng 
 - **Tất niên nên có gì, phần "5 trò chơi nên có trong tiệc tất niên"** (26/12/2026, 7 slide: bìa, 5 trò, kết): mã dựng `scripts/build_tro_choi_tat_nien.py` (đọc `build_slides.py` để lấy mascot, CSS, mẫu thẻ). Thẻ trò chơi: nhãn "TẤT NIÊN NÊN CÓ GÌ", số NN/05, tên trò 2 dòng, icon, câu giới thiệu, hộp "CÁCH CHƠI" đánh số 1–3 (hoặc 4). Chân trang "@thocungevent · Tất niên nên có gì". Kịch bản do Uyên viết, giữ nguyên lời, chỉ bỏ emoji trên bìa (để ở caption).
 - Số slide không cố định 8: tuỳ kịch bản Uyên.
 - Chữ trên slide phải **ngắn**: mỗi ý trong "Cách chơi" tối đa khoảng 60 ký tự (Uyên nói "hơi nhiều chữ" ở bản đầu, 26/12/2026), cỡ chữ 40 px. Rút gọn lời nhưng giữ ý của Uyên, và nói rõ đã rút gọn.
+- Kiểu "3 bước ngắn" (Uyên chốt 26/12/2026): mỗi trò đúng 3 bước, mỗi bước 3–6 chữ, chữ 48 px; slide kết chỉ có tiêu đề và một câu hỏi; phần văn dài chuyển sang caption.

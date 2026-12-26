@@ -28,7 +28,7 @@ def game(n,lines,chip,tagline,bullets,icon,ulw,fs=104):
       +chips+f'<div class="desc" style="top:{y}px;font-size:36px;font-weight:700;line-height:1.3;width:840px">{E(tagline)}</div>'
       f'<div class="ex2" style="top:{y+112}px"><i>CÁCH CHƠI</i>{bl}</div>')
 EXTRA='''.ex2{position:absolute;left:66px;width:850px;background:#fff;border:4px dashed #9aa3d6;border-radius:28px;padding:26px 30px;display:flex;flex-direction:column;gap:20px}
-.bl{display:flex;gap:18px;align-items:flex-start;font-size:40px;line-height:1.34;font-weight:600}
+.bl{display:flex;gap:18px;align-items:flex-start;font-size:48px;line-height:1.25;font-weight:700}
 .ex2 i{display:block;font-style:normal;font-size:24px;font-weight:800;color:#e0527a;letter-spacing:1px;margin-bottom:-6px}
 .dot{flex:0 0 54px;height:54px;border-radius:50%;background:#f9cfd9;border:3px solid #1e2a5e;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;margin-top:2px}'''
 CSS+=EXTRA
@@ -38,18 +38,17 @@ slides.append(page(tag('TẤT NIÊN NÊN CÓ GÌ').replace('left:44px;top:34px',
 <div style="position:absolute;left:0;right:0;top:170px;text-align:center;font-weight:900;font-style:italic;font-size:98px;line-height:1.05;letter-spacing:-2px">5 TRÒ CHƠI<br>NÊN CÓ TRONG<br>TIỆC TẤT NIÊN</div>
 <div style="position:absolute;left:0;right:0;top:560px;text-align:center"><span style="display:inline-block;background:{YEL};border:5px solid {NAVY};border-radius:34px;padding:24px 40px;font-weight:800;font-size:44px;line-height:1.3;transform:rotate(-2deg);max-width:830px">Chỉ cần vài trò chơi đúng lúc là đủ khiến cả hội trường bùng nổ!</span></div>
 <div style="position:absolute;left:0;right:0;top:830px;display:flex;justify-content:center">{mascot(470)}</div>"""))
-G=[(1,['Đồng đội','ăn ý'],'Tạo dáng theo hình ảnh','Nhìn hình thật nhanh – Tạo dáng thật chuẩn!',['Xem hình mẫu trên màn hình LED.','Cả đội phối hợp tạo dáng thật nhanh.','Đội giống hình mẫu nhất sẽ thắng.'],'pose',330),
-(2,['Tam sao','thất bản'],None,'Thông điệp đi một đường – Đáp án về một nẻo!',['Mỗi đội xếp thành một hàng.','Người đầu nhận thông điệp từ MC, truyền lại bằng hành động.','Người cuối nói ra đáp án.','Đội chính xác nhất sẽ thắng.'],'chain',330),
-(3,['Thử tài','đoán ý'],None,'Bạn có đủ tinh ý để tìm ra đáp án?',['MC đưa 4 câu gợi ý trên màn hình LED.','Khách tại bàn giơ tay hoặc trả lời nhanh.','Đúng và nhanh nhất mỗi câu nhận thưởng ngay.'],'guess',300),
-(4,['Truy tìm','đồ vật'],None,'MC gọi tên – Cả hội trường cùng tìm!',['MC gọi tên một đồ vật: khăn giấy, thẻ nhân viên, vật màu đỏ...','Người chơi tìm và mang đến vị trí quy định.','Ai đến đúng và nhanh nhất nhận thưởng.'],'find',330),
-(5,['Thử thách','phản xạ'],None,'Nghe hiệu lệnh – Phản ứng thật nhanh!',['MC ra lệnh bất ngờ: tìm người áo trắng, tập hợp 5 người cùng màu áo...','Khách mời thực hiện thật nhanh.','Cá nhân hoặc đội đúng và nhanh nhất sẽ thắng.'],'react',360)]
+G=[(1,['Đồng đội','ăn ý'],'Tạo dáng theo hình ảnh','Nhìn hình thật nhanh – Tạo dáng thật chuẩn!',['Xem hình mẫu','Cả đội tạo dáng','Giống nhất thắng'],'pose',330),
+(2,['Tam sao','thất bản'],None,'Thông điệp đi một đường – Đáp án về một nẻo!',['Xếp hàng, nhận tin từ MC','Truyền lại bằng hành động','Cuối hàng nói đáp án, đúng nhất thắng'],'chain',330),
+(3,['Thử tài','đoán ý'],None,'Bạn có đủ tinh ý để tìm ra đáp án?',['MC đưa 4 gợi ý','Giơ tay trả lời nhanh','Đúng, nhanh nhất nhận thưởng'],'guess',300),
+(4,['Truy tìm','đồ vật'],None,'MC gọi tên – Cả hội trường cùng tìm!',['MC gọi tên một đồ vật','Tìm và mang đến vị trí quy định','Đến đúng, nhanh nhất thắng'],'find',330),
+(5,['Thử thách','phản xạ'],None,'Nghe hiệu lệnh – Phản ứng thật nhanh!',['MC ra lệnh bất ngờ','Làm thật nhanh theo lệnh','Đúng, nhanh nhất thắng'],'react',360)]
 for n,lines,chip,tg,bul,ic,w in G:
     slides.append(game(n,lines,chip,tg,bul,ic,w))
-slides.append(page(tag().replace('top:34px','top:34px')+f"""<div style="position:absolute;left:60px;right:60px;top:170px;text-align:center;font-weight:900;font-style:italic;font-size:70px;line-height:1.1;letter-spacing:-1px">TIỆC TẤT NIÊN<br>KHÔNG CHỈ LÀ<br>MỘT BỮA TIỆC!</div>
-<div class="ul" style="left:300px;top:450px;width:480px"></div>
-<div style="position:absolute;left:70px;right:70px;top:500px;border:5px solid {NAVY};border-radius:40px;background:#fff;padding:28px 36px;font-size:38px;font-weight:600;line-height:1.35;text-align:left">Đó còn là dịp để mọi người vui chơi, kết nối và tạo nên khoảnh khắc đáng nhớ.<br><br>Trò chơi hay không cần cầu kỳ, chỉ cần đủ vui để ai cũng muốn tham gia!</div>
-<div style="position:absolute;left:70px;top:900px;width:520px"><span style="display:block;background:{YEL};border:5px solid {NAVY};border-radius:34px;padding:20px 28px;font-weight:800;font-size:35px;line-height:1.3;transform:rotate(-2deg)">Bạn chọn trò nào cho tiệc tất niên sắp tới?</span></div>
-<div style="position:absolute;left:640px;top:890px">{mascot(290)}</div>"""))
+slides.append(page(tag().replace('top:34px','top:34px')+f"""<div style="position:absolute;left:60px;right:60px;top:170px;text-align:center;font-weight:900;font-style:italic;font-size:84px;line-height:1.1;letter-spacing:-1px">TIỆC TẤT NIÊN<br>KHÔNG CHỈ LÀ<br>MỘT BỮA TIỆC!</div>
+<div class="ul" style="left:300px;top:470px;width:480px"></div>
+<div style="position:absolute;left:70px;right:70px;top:560px;text-align:center"><span style="display:inline-block;background:{YEL};border:5px solid {NAVY};border-radius:36px;padding:30px 40px;font-weight:800;font-size:54px;line-height:1.28;transform:rotate(-2deg)">Bạn chọn trò nào cho tiệc tất niên sắp tới?</span></div>
+<div style="position:absolute;left:0;right:0;top:850px;display:flex;justify-content:center">{mascot(400)}</div>"""))
 for i,h in enumerate(slides):
     open(out+f'slide_{i+1:02d}.html','w').write(h.replace('</style>',EXTRA+'</style>',1) if '.ex2{' not in h else h)
 print(len(slides),'slides')
