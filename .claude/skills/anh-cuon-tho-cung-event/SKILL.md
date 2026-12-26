@@ -52,3 +52,8 @@ Xem `references/vi-du-mau.md`: bộ phần 1 (Check-in, Floor Plan, RSVP, Run of
 - [ ] Ví dụ có số liệu (ngày, giờ, số bàn): đã hỏi Uyên giữ hay đổi sang cách nói chung.
 - [ ] Đã hỏi về ảnh thực tế và chuyện thật của Mây.
 - [ ] Đã gửi file trong chat để Uyên xem trước.
+
+## 7. Mini-series khác (ngoài Từ điển thuật ngữ)
+Uyên xoay nhiều mini-series ảnh cuộn. **Series mới vẫn dựng đúng mẫu thẻ cũ** (nền xanh, thẻ kem viền navy, tiêu đề nghiêng đậm gạch chân hồng, icon vector bên phải, hộp nét đứt, Mây ở bìa và slide kết, đồi navy và chân trang). Trước khi dựng series mới, **mở ảnh cũ trong repo để đối chiếu** (`thocungevent_phan2_tuthuatngu_1080x1440/`), đừng tự nghĩ ra kiểu khác (26/12/2026 Uyên đã nhắc: "dựng giống những ảnh cũ").
+- **Tất niên nên có gì, phần "5 trò chơi nên có trong tiệc tất niên"** (26/12/2026, 7 slide: bìa, 5 trò, kết): mã dựng `scripts/build_tro_choi_tat_nien.py` (đọc `build_slides.py` để lấy mascot, CSS, mẫu thẻ). Thẻ trò chơi: nhãn "TẤT NIÊN NÊN CÓ GÌ", số NN/05, tên trò 2 dòng, icon, câu giới thiệu, hộp "CÁCH CHƠI" đánh số 1–3 (hoặc 4). Chân trang "@thocungevent · Tất niên nên có gì". Kịch bản do Uyên viết, giữ nguyên lời, chỉ bỏ emoji trên bìa (để ở caption).
+- Số slide không cố định 8: tuỳ kịch bản Uyên.
