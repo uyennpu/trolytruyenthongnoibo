@@ -1,16 +1,23 @@
 ---
 name: dung-video-tho-cung-event
-description: DẠNG VIDEO 1 (giọng Uyên thu). Dựng video dọc 9:16 (dưới 1 phút) cho kênh TikTok Thở Cùng Event của Uyên, kiểu Tập 0 - nền xanh kẻ ô, thanh tiến độ, tiêu đề cam viền đậm, linh vật Mây đổi biểu cảm, phụ đề tô theo giọng, thẻ logo cuối. Dùng khi Uyên nói dựng video, làm video, dựng tập, đưa file giọng thu, hoặc "làm như mọi ngày". Nếu Uyên nói dạng Sếp giao việc – Mây giải quyết (giọng Hoài My, Long) thì dùng skill dung-video-sep-giao-viec. Gồm quy trình duyệt kịch bản, bảng phông chữ đã chốt, cách canh giờ theo giọng, quy cách xuất và checklist.
+description: DẠNG VIDEO 1 (Mây kể, giọng Hoài My từ 26/12/2026; trước đó giọng Uyên thu). Dựng video dọc 9:16 (dưới 1 phút) cho kênh TikTok Thở Cùng Event của Uyên, kiểu Tập 0 - nền xanh kẻ ô, thanh tiến độ, tiêu đề cam viền đậm, linh vật Mây đổi biểu cảm, phụ đề tô theo giọng, thẻ logo cuối. Dùng khi Uyên nói dựng video, làm video, dựng tập, đưa file giọng thu, hoặc "làm như mọi ngày". Nếu Uyên nói dạng Sếp giao việc – Mây giải quyết (giọng Hoài My, Long) thì dùng skill dung-video-sep-giao-viec. Gồm quy trình duyệt kịch bản, bảng phông chữ đã chốt, cách canh giờ theo giọng, quy cách xuất và checklist.
 ---
 
 # Dựng video Thở Cùng Event (kiểu Tập 0)
 
-Kênh: @thocungevent. Kênh có 2 dạng video và 1 dạng ảnh cuộn: video giọng Uyên (skill này), video hội thoại `dung-video-sep-giao-viec`, ảnh cuộn `anh-cuon-tho-cung-event`. Linh vật không mặt: **Mây**, đám mây hồng đeo tai nghe. Uyên là người thu giọng, Mây chỉ là hình.
+Kênh: @thocungevent. Kênh có 2 dạng video và 1 dạng ảnh cuộn: video Mây kể (skill này), video hội thoại `dung-video-sep-giao-viec`, ảnh cuộn `anh-cuon-tho-cung-event`. Linh vật không mặt: **Mây**, đám mây hồng đeo tai nghe. Uyên là người thu giọng, Mây chỉ là hình.
 Khi Uyên nói "dựng video" hoặc "làm như mọi ngày" thì làm theo skill này, không hỏi lại những điều đã ghi ở đây. Chỉ hỏi những gì còn thiếu (xem mục Đầu vào).
+
+## 0. Giọng (đổi ngày 26/12/2026)
+Uyên chốt: **mọi video dùng Mây = Hoài My**, không còn thu giọng Uyên, vì nhiều giọng nghe mệt (sếp ở dạng hội thoại là Long, xem skill `dung-video-sep-giao-viec`). Hệ quả:
+- **Không cần file giọng Uyên.** Duyệt kịch bản xong, mình tạo giọng Hoài My từng câu bằng `../dung-video-sep-giao-viec/scripts/tao_giong_edge.py` (tất cả câu `"who":"may"`), cho Uyên nghe thử trước khi dựng. Chưa kiểm chứng giọng này trùng giọng "Hoài My" trên speechgen.io; nếu Uyên muốn đúng giọng speechgen thì Uyên tạo MP3 từ lời đã duyệt rồi gửi lại, dựng như cũ.
+- Mục 2 "giữ nguyên giọng, không cắt hơi, cân -16 LUFS" áp dụng cho **giọng Uyên thu** (tập cũ). Với giọng máy: không cần xử lý hơi thở, chỉ cân âm lượng về -14 đến -16 LUFS; câu dài ngắt nhịp bằng dấu câu, khoảng nghỉ giữa câu 0,2–0,4 giây.
+- Canh giờ phụ đề (mục 6): mỗi câu một file nên **mốc đầu và cuối từng câu chính xác** (độ dài lấy từ `gio.json`); chỉ còn chia giờ từng chữ trong câu bằng nhịp âm tiết. Vẫn dời sớm 0,25 giây và không để phụ đề đi sau giọng.
+- Đạo cụ cũ: tập đã đăng bằng giọng Uyên giữ nguyên, chỉ tập mới dùng Hoài My.
 
 ## 1. Đầu vào cần có
 1. **Kịch bản đã được Uyên duyệt.** Chưa duyệt thì chưa dựng. Duyệt xong mới tiếp.
-2. **File giọng của Uyên** (.mov, .m4a hoặc .mp4). Chỉ lấy tiếng, bỏ hình nếu file có hình.
+2. **Giọng:** từ 26/12/2026 là Hoài My tạo bằng máy (mục 0), không cần Uyên thu. Nếu Uyên vẫn gửi file giọng thu (.mov, .m4a, .mp4) thì chỉ lấy tiếng, bỏ hình.
 3. **Ảnh thực tế:** hỏi một lần "Có ảnh thật muốn chèn không?". Không có thì dựng toàn bằng Mây. Tập "Vào nghề" Uyên đã chốt: không dùng ảnh thật, vẽ nét vector.
 4. **Hook chữ to giây 0** do Uyên chọn trong 2–3 phương án.
 5. Có video mẫu mới của Uyên gửi thì **xem lại video mẫu** (trích khung bằng ffmpeg) trước khi dựng, đừng tự đoán kiểu. Khi **dựng lại video cũ**, xem cả **chuyển động** (trích từng khung quanh chỗ đổi đoạn, so khung giữa đoạn), không chỉ hình tĩnh: bản dựng lại thiếu hiệu ứng là lỗi đã gặp (14/12/2026), xem mục 11.

@@ -8,10 +8,10 @@ description: Dựng video TikTok dạng hội thoại "Sếp giao việc – Mâ
 Kênh có **hai dạng video** và **một dạng ảnh cuộn**:
 | Dạng | Skill | Giọng |
 |---|---|---|
-| Video kiểu Tập 0 (Mây kể, nền xanh kẻ ô) | `dung-video-tho-cung-event` | Uyên thu |
+| Video kiểu Tập 0 (Mây kể, nền xanh kẻ ô) | `dung-video-tho-cung-event` | Hoài My (từ 26/12/2026) |
 | **Video hội thoại sếp – Mây (skill này)** | `dung-video-sep-giao-viec` | Hoài My + Long, tạo bằng máy |
 | Ảnh cuộn từ điển thuật ngữ | `anh-cuon-tho-cung-event` | không có |
-Uyên nói "dựng video" mà không nói dạng nào thì hỏi một câu: "Dạng Mây kể (giọng bạn) hay dạng Sếp giao việc?".
+Uyên nói "dựng video" mà không nói dạng nào thì hỏi một câu: "Dạng Mây kể hay dạng Sếp giao việc?". **Mây luôn là giọng Hoài My ở cả hai dạng** (Uyên chốt 26/12/2026: ít giọng cho đỡ mệt tai); chỉ dạng này có thêm sếp Long.
 
 Khi Uyên đưa chủ đề dạng này thì làm theo skill, không hỏi lại điều đã ghi ở đây. Ghi nhận ngày 26/12/2026, từ yêu cầu của Uyên và video mẫu Uyên đã đăng ngày 25/12 (tập tất niên, 54,5 giây).
 
