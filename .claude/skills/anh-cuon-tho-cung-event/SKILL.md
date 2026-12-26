@@ -59,3 +59,4 @@ Uyên xoay nhiều mini-series ảnh cuộn. **Series mới vẫn dựng đúng 
 - Số slide không cố định 8: tuỳ kịch bản Uyên.
 - Chữ trên slide phải **ngắn**: mỗi ý trong "Cách chơi" tối đa khoảng 60 ký tự (Uyên nói "hơi nhiều chữ" ở bản đầu, 26/12/2026), cỡ chữ 40 px. Rút gọn lời nhưng giữ ý của Uyên, và nói rõ đã rút gọn.
 - Kiểu "3 bước ngắn" (Uyên chốt 26/12/2026): mỗi trò đúng 3 bước, mỗi bước 3–6 chữ, chữ 48 px; slide kết chỉ có tiêu đề và một câu hỏi; phần văn dài chuyển sang caption.
+- Bản "hấp dẫn hơn" (26/12/2026): mỗi trò một màu riêng (hồng, vàng, tím, xanh, cam), icon to trên nền tròn, 3 bước là 3 thẻ trắng viền navy có bóng đổ màu, confetti, Mây nhỏ ở góc. Vẫn giữ khung thẻ, nhãn, chân trang của mẫu cũ.

@@ -18,15 +18,34 @@ GI={
 'find':f"""<svg width="300" viewBox="0 0 200 200"><rect x="20" y="56" width="104" height="132" rx="12" fill="#fff" stroke="{N}" stroke-width="6"/><circle cx="72" cy="104" r="16" fill="{PINKD}" stroke="{N}" stroke-width="5"/><path d="M44 158q28-34 56 0" fill="#c8b8f2" stroke="{N}" stroke-width="5"/><rect x="58" y="36" width="28" height="30" rx="8" fill="{YEL}" stroke="{N}" stroke-width="6"/><circle cx="142" cy="92" r="34" fill="#e6f1fb" stroke="{N}" stroke-width="7"/><path d="M166 118l24 28" stroke="{N}" stroke-width="12" stroke-linecap="round"/><path d="M126 86q10-14 26-6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>""",
 'react':f"""<svg width="300" viewBox="0 0 200 200"><circle cx="100" cy="112" r="68" fill="#fff" stroke="{N}" stroke-width="7"/><rect x="82" y="16" width="36" height="20" rx="6" fill="{N}"/><path d="M100 36v14" stroke="{N}" stroke-width="7"/><path d="M110 70L84 118h22l-12 40 40-56h-24z" fill="{YEL}" stroke="{N}" stroke-width="6" stroke-linejoin="round"/><path d="M152 52l14-14" stroke="{N}" stroke-width="8" stroke-linecap="round"/><g stroke="{PINKD}" stroke-width="7" stroke-linecap="round"><path d="M22 96h-14M26 140l-12 8"/></g></svg>""",
 }
-def game(n,lines,chip,tagline,bullets,icon,ulw,fs=104):
+ACC=['#f29bb0','#fbb92d','#c8b8f2','#9ed0f0','#ffa987']
+LIGHT=['#fde3ea','#fff0c9','#ece6fb','#dff0fb','#ffe4d9']
+def conf(k):
+    import random; r=random.Random(k*7+3); o=''
+    cols=[PINKD,YEL,'#c8b8f2','#9ed0f0',NAVY]
+    pos=[(70,640),(860,560),(880,1010),(50,1000),(470,150),(820,330),(60,330)]
+    for i,(x,y) in enumerate(pos):
+        c=cols[(i+k)%5]; sh=(i+k)%3
+        if sh==0: o+=f'<circle cx="{x}" cy="{y}" r="{r.choice([9,12,15])}" fill="{c}"/>'
+        elif sh==1: o+=f'<rect x="{x}" y="{y}" width="26" height="10" rx="5" fill="{c}" transform="rotate({r.randint(-60,60)} {x} {y})"/>'
+        else: o+=f'<path d="M{x} {y-14}l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="{c}"/>'
+    return f'<svg style="position:absolute;left:0;top:0" width="960" height="1260" viewBox="0 0 960 1260">{o}</svg>'
+def game(n,lines,chip,tagline,bullets,icon,ulw,fs=100):
+    ac=ACC[n-1]; lt=LIGHT[n-1]
     t='<br>'.join(lines); lh=round(fs*1.02); top=190+len(lines)*lh
-    bl=''.join(f'<div class="bl"><span class="dot">{i}</span><span>{E(b)}</span></div>' for i,b in enumerate(bullets,1))
-    y=top+48; chips=''
+    y=top+40; chips=''
     if chip:
-        chips=f'<div class="chips" style="top:{y}px"><span class="chip" style="font-size:28px">{E(chip)}</span></div>'; y+=78
-    return page(tag()+cnt(n)+f'<div class="title" style="font-size:{fs}px">{t}</div><div class="ul" style="left:70px;top:{top+8}px;width:{ulw}px"></div><div class="icon" style="transform:scale(.82);transform-origin:top right">{GI[icon]}</div>'
-      +chips+f'<div class="desc" style="top:{y}px;font-size:36px;font-weight:700;line-height:1.3;width:840px">{E(tagline)}</div>'
-      f'<div class="ex2" style="top:{y+112}px"><i>CÁCH CHƠI</i>{bl}</div>')
+        chips=f'<div class="chips" style="top:{y}px"><span class="chip" style="font-size:28px;background:{lt}">{E(chip)}</span></div>'; y+=74
+    tg=f'<div style="position:absolute;left:70px;top:{y}px;width:830px;min-height:100px;display:flex;align-items:center;font-size:35px;font-weight:800;line-height:1.25;background:{lt};border:4px solid {N};border-radius:26px;padding:12px 26px">{E(tagline)}</div>'
+    y+=146
+    cards=''; P=130 if chip else 144
+    for i,bt in enumerate(bullets):
+        rot=[-1.2,1,-0.8][i%3]
+        cards+=f'<div style="position:absolute;left:70px;top:{y+i*P}px;width:830px;height:{P-20}px;background:#fff;border:5px solid {N};border-radius:30px;box-shadow:9px 9px 0 {ac};display:flex;align-items:center;gap:22px;padding:0 26px;transform:rotate({rot}deg)"><span style="flex:0 0 78px;height:78px;border-radius:50%;background:{ac};border:5px solid {N};font-weight:900;font-size:42px;display:flex;align-items:center;justify-content:center">{i+1}</span><span style="font-size:46px;font-weight:800;line-height:1.1">{E(bt)}</span></div>'
+    blob=f'<div style="position:absolute;right:46px;top:130px;width:270px;height:270px;border-radius:50%;background:{lt};border:5px solid {N}"></div>'
+    ic=f'<div style="position:absolute;right:60px;top:138px;transform:scale(.82);transform-origin:top right">{GI[icon]}</div>'
+    mas=f'<div style="position:absolute;right:30px;bottom:62px">{mascot(200)}</div>'
+    return page(conf(n)+blob+ic+tag()+cnt(n)+f'<div class="title" style="font-size:{fs}px;top:195px;width:560px">{t}</div><div class="ul" style="left:70px;top:{top+18}px;width:{ulw}px;background:{ac}"></div>'+chips+tg+cards+mas)
 EXTRA='''.ex2{position:absolute;left:66px;width:850px;background:#fff;border:4px dashed #9aa3d6;border-radius:28px;padding:26px 30px;display:flex;flex-direction:column;gap:20px}
 .bl{display:flex;gap:18px;align-items:flex-start;font-size:48px;line-height:1.25;font-weight:700}
 .ex2 i{display:block;font-style:normal;font-size:24px;font-weight:800;color:#e0527a;letter-spacing:1px;margin-bottom:-6px}
@@ -34,18 +53,18 @@ EXTRA='''.ex2{position:absolute;left:66px;width:850px;background:#fff;border:4px
 CSS+=EXTRA
 slides=[]
 # 1 cover
-slides.append(page(tag('TẤT NIÊN NÊN CÓ GÌ').replace('left:44px;top:34px','left:50%;top:46px;transform:translateX(-50%)')+f"""
+slides.append(page(conf(9)+tag('TẤT NIÊN NÊN CÓ GÌ').replace('left:44px;top:34px','left:50%;top:46px;transform:translateX(-50%)')+f"""
 <div style="position:absolute;left:0;right:0;top:170px;text-align:center;font-weight:900;font-style:italic;font-size:98px;line-height:1.05;letter-spacing:-2px">5 TRÒ CHƠI<br>NÊN CÓ TRONG<br>TIỆC TẤT NIÊN</div>
 <div style="position:absolute;left:0;right:0;top:560px;text-align:center"><span style="display:inline-block;background:{YEL};border:5px solid {NAVY};border-radius:34px;padding:24px 40px;font-weight:800;font-size:44px;line-height:1.3;transform:rotate(-2deg);max-width:830px">Chỉ cần vài trò chơi đúng lúc là đủ khiến cả hội trường bùng nổ!</span></div>
 <div style="position:absolute;left:0;right:0;top:830px;display:flex;justify-content:center">{mascot(470)}</div>"""))
 G=[(1,['Đồng đội','ăn ý'],'Tạo dáng theo hình ảnh','Nhìn hình thật nhanh – Tạo dáng thật chuẩn!',['Xem hình mẫu','Cả đội tạo dáng','Giống nhất thắng'],'pose',330),
 (2,['Tam sao','thất bản'],None,'Thông điệp đi một đường – Đáp án về một nẻo!',['Xếp hàng, nhận tin từ MC','Truyền lại bằng hành động','Cuối hàng nói đáp án, đúng nhất thắng'],'chain',330),
 (3,['Thử tài','đoán ý'],None,'Bạn có đủ tinh ý để tìm ra đáp án?',['MC đưa 4 gợi ý','Giơ tay trả lời nhanh','Đúng, nhanh nhất nhận thưởng'],'guess',300),
-(4,['Truy tìm','đồ vật'],None,'MC gọi tên – Cả hội trường cùng tìm!',['MC gọi tên một đồ vật','Tìm và mang đến vị trí quy định','Đến đúng, nhanh nhất thắng'],'find',330),
+(4,['Truy tìm','đồ vật'],None,'MC gọi tên – Cả hội trường cùng tìm!',['MC gọi tên một đồ vật','Tìm, mang đến vị trí quy định','Đến đúng, nhanh nhất thắng'],'find',330),
 (5,['Thử thách','phản xạ'],None,'Nghe hiệu lệnh – Phản ứng thật nhanh!',['MC ra lệnh bất ngờ','Làm thật nhanh theo lệnh','Đúng, nhanh nhất thắng'],'react',360)]
 for n,lines,chip,tg,bul,ic,w in G:
     slides.append(game(n,lines,chip,tg,bul,ic,w))
-slides.append(page(tag().replace('top:34px','top:34px')+f"""<div style="position:absolute;left:60px;right:60px;top:170px;text-align:center;font-weight:900;font-style:italic;font-size:84px;line-height:1.1;letter-spacing:-1px">TIỆC TẤT NIÊN<br>KHÔNG CHỈ LÀ<br>MỘT BỮA TIỆC!</div>
+slides.append(page(conf(4)+tag().replace('top:34px','top:34px')+f"""<div style="position:absolute;left:60px;right:60px;top:170px;text-align:center;font-weight:900;font-style:italic;font-size:84px;line-height:1.1;letter-spacing:-1px">TIỆC TẤT NIÊN<br>KHÔNG CHỈ LÀ<br>MỘT BỮA TIỆC!</div>
 <div class="ul" style="left:300px;top:470px;width:480px"></div>
 <div style="position:absolute;left:70px;right:70px;top:560px;text-align:center"><span style="display:inline-block;background:{YEL};border:5px solid {NAVY};border-radius:36px;padding:30px 40px;font-weight:800;font-size:54px;line-height:1.28;transform:rotate(-2deg)">Bạn chọn trò nào cho tiệc tất niên sắp tới?</span></div>
 <div style="position:absolute;left:0;right:0;top:850px;display:flex;justify-content:center">{mascot(400)}</div>"""))
