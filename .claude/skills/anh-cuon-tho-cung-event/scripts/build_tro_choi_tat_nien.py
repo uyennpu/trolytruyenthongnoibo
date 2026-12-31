@@ -23,7 +23,7 @@ LIGHT=['#fde3ea','#fff0c9','#ece6fb','#dff0fb','#ffe4d9']
 def conf(k):
     import random; r=random.Random(k*7+3); o=''
     cols=[PINKD,YEL,'#c8b8f2','#9ed0f0',NAVY]
-    pos=[(70,640),(860,560),(880,1010),(50,1000),(470,150),(820,330),(560,1175)]
+    pos=[(30,700),(860,560),(880,1010),(50,1000),(470,150),(34,560),(560,1175)]
     for i,(x,y) in enumerate(pos):
         c=cols[(i+k)%5]; sh=(i+k)%3
         if sh==0: o+=f'<circle cx="{x}" cy="{y}" r="{r.choice([9,12,15])}" fill="{c}"/>'
